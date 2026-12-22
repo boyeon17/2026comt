@@ -1,0 +1,11 @@
+num=input("참석자의 수를 입력하시오: ")
+
+num=int(num)
+
+ch=num
+b=2*num
+c=4*num
+
+print("치킨 주문 수: " , ch)
+print("맥주 주문 수: " , b)
+print("케익 주문 수: " , c)
