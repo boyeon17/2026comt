@@ -1,0 +1,9 @@
+a = input("이진수 입력: ")
+a = float(a) * 100
+part5 = (a//10000)*4
+part4 = (a//1000%10)*2
+part3 = (a//100%10)*1
+part2 = (a//10%10  )*0.5
+part1 =(a%10 )*0.25
+
+print(part5+part4+part3+part2+part1)
