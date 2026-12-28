@@ -1,0 +1,5 @@
+height = int(input())
+if height >= 135:
+  print("이용할 수 있다")
+else:
+  print("이용할 수 없다")
