@@ -1,0 +1,38 @@
+import random
+
+money = int(input("시작하려면 500원을 투입하세요: "))
+
+if money == 500:
+    print("야구 게임을 시작합니다")
+    
+    hit = 0
+    homerun = 0
+    
+    for i in range(1,6):
+        print(i, "회")
+        
+        pitch = random.randint(1, 9)
+        swing = int(input("스윙 위치(1~9)를 입력하세요: "))
+        
+        while swing < 1 or swing > 9:
+            print("1~9 사이의 숫자를 입력하세요: ")
+            swing = int(input("스윙 위치(1~9)를 입력하세요: "))
+        print("투구 위치는", pitch, "이다")
+        
+        if pitch == swing:
+            print("홈런입니다")
+            homerun = homerun + 1
+            
+        elif pitch == swing +1 or pitch == swing -1:
+            print("안타입니다")
+            hit = hit + 1
+            
+        else:
+            print("헛스윙입니다")
+            
+    print("게임 종료")
+    print("안타 개수는", hit, "개입니다")
+    print("홈런 개수는", homerun, "개입니다")
+        
+else:
+    print("500원을 투입해야 게임을 시작할 수 있습니다")
