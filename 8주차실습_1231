@@ -1,0 +1,61 @@
+def sumbit_assignment(on_time, late_min, has_comment, penalty):
+    score = 100
+    
+    if on_time == False:
+        if late_min <= 10:
+            score = score -5
+        elif late_min <= 30:
+            score = score -10
+        else:
+            score = score -20
+            
+    if has_comment == False:
+        score = score -5
+        
+    score = score - penalty
+    
+    if score >= 90:
+        return 'A'
+    elif score >= 80:
+        return 'B'
+    elif score >= 70:
+        return 'C'
+    elif score >= 60:
+        return 'D'
+    else:
+        return 'F'
+
+# 결과 테스트(A,B,B,D 나옴!)
+# print(sumbit_assignment(True, 0, True, 8))
+# print(sumbit_assignment(False, 5, True, 3))
+# print(sumbit_assignment(False, 20, False, 5))
+# print(sumbit_assignment(False, 40, False, 10))
+
+# 직접 입력해서 등급 구하기  
+again = "y"
+
+while again == "y":
+
+    on_time = input("정시 제출했나요? (y/n): ")
+
+    if on_time == "y":
+        on_time = True
+        late_min = 0
+    else:
+        on_time = False
+        late_min = int(input("지각 시간: "))
+
+    comment = input("주석을 작성했나요? (y/n): ")
+
+    if comment == "y":
+        has_comment = True
+    else:
+        has_comment = False
+
+    penalty = int(input("추가 감점(최대 10점): "))
+
+    print("최종 등급:", sumbit_assignment(on_time, late_min, has_comment, penalty))
+
+    again = input("계속 평가할까요? (y/n): ")
+
+print("평가 종료")
